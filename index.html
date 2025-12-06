@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>以毒攻毒：網絡詐騙反制中心 - 數據保護與反制</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ==================================== */
+        /* 核心樣式與佈局 */
+        /* ==================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #f0f0f0;
+            background-color: #121212;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 標題與段落 */
+        h1, h2, h3 {
+            font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+            margin-bottom: 0.8em;
+            color: #4CAF50; /* 科技綠 */
+        }
+
+        p {
+            margin-bottom: 1em;
+            color: #ccc;
+        }
+
+        a {
+            color: #00BCD4; /* 科技藍 */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #4CAF50;
+        }
+
+        /* ==================================== */
+        /* 按鈕樣式 */
+        /* ==================================== */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #00BCD4;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .btn i {
+            margin-right: 8px;
+            margin-left: 0;
+        }
+
+        .btn:hover {
+            background-color: #0097A7;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 188, 212, 0.4);
+        }
+
+        .btn-primary {
+            background-color: #FF5722;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.1em;
+        }
+
+        .btn-primary:hover {
+            background-color: #E64A19;
+        }
+
+        /* 統一的「如何解決」/行動按鈕樣式 */
+        .btn-action {
+            background-color: #4CAF50;
+            color: #111;
+            padding: 10px 18px;
+            font-size: 0.95em;
+            font-weight: 700;
+            border-radius: 5px;
+            border: 1px solid #388E3C;
+            margin-top: auto;
+        }
+
+        .btn-action:hover {
+            background-color: #388E3C;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .btn-success {
+            background-color: #00BCD4;
+            color: white;
+            padding: 12px 30px;
+            margin-top: 15px;
+        }
+
+        .btn-success:hover {
+            background-color: #0097A7;
+        }
+
+        /* ==================================== */
+        /* Header, Navigation, Hero */
+        /* ==================================== */
+
+        header {
+            background-image: linear-gradient(to right, #00BCD4, #0097A7);
+            color: white;
+            padding: 2.5em 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #FF5722;
+        }
+
+        header .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        header .logo i {
+            font-size: 3em;
+            margin-right: 15px;
+            color: #FF5722;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        nav {
+            background-color: #212121;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: #00BCD4;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #333;
+            color: #4CAF50;
+            border-bottom: 3px solid #4CAF50;
+        }
+
+        .hero {
+            background: #0d0d0d;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 188, 212, 0.3);
+            background-image: repeating-linear-gradient(45deg, rgba(0,188,212,0.05) 0px, rgba(0,188,212,0.05) 2px, transparent 2px, transparent 4px);
+            text-shadow: 0 0 5px #00BCD4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 30px;
+            background-color: rgba(18, 18, 18, 0.8);
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+
+        .hero h2 {
+            font-size: 3em;
+            color: #FF5722;
+            text-shadow: 0 0 15px rgba(255, 87, 34, 0.8);
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #00BCD4;
+            padding-bottom: 15px;
+            text-shadow: 0 0 8px rgba(0, 188, 212, 0.5);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background-color: #4CAF50;
+            border-radius: 2px;
+        }
+
+        /* ==================================== */
+        /* 卡片與內容 (Scam Cards) */
+        /* ==================================== */
+
+        .scam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .scam-card {
+            background: #212121;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #333;
+            border-left: 5px solid #FF5722;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 188, 212, 0.2);
+            border-color: #00BCD4;
+        }
+
+        .scam-icon {
+            font-size: 3.5em;
+            color: #00BCD4;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+        }
+
+        .scam-card h3 {
+            color: #4CAF50;
+            font-size: 1.6em;
+            text-align: center;
+        }
+
+        .scam-example {
+            background-color: #333;
+            border-left: 5px solid #FFC107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .scam-example h4 {
+            color: #FFC107;
+        }
+
+        .scam-example .warning {
+            color: #FF5722;
+            font-weight: bold;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .scam-example .warning i {
+            margin-right: 8px;
+            font-size: 1.2em;
+            color: #FFC107;
+        }
+
+        /* ==================================== */
+        /* 提交情報介面優化 (Report Form) */
+        /* ==================================== */
+
+        #report {
+            padding: 40px 0;
+        }
+
+        .report-form-wrapper {
+            background: linear-gradient(135deg, #1f1f1f 0%, #0d0d0d 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 188, 212, 0.3);
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+            border: 1px solid #333;
+        }
+
+        .report-intro {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            color: #bbb;
+            text-shadow: 0 0 5px rgba(0, 188, 212, 0.2);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .report-form label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #00BCD4;
+            text-transform: uppercase;
+        }
+
+        .report-form label i {
+            margin-right: 8px;
+            color: #4CAF50;
+        }
+
+        .report-form input[type="text"],
+        .report-form textarea,
+        .report-form select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            font-size: 1em;
+            background-color: #333;
+            color: #eee;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .report-form input[type="text"]:focus,
+        .report-form textarea:focus,
+        .report-form select:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3);
+            outline: none;
+            background-color: #2a2a2a;
+        }
+
+        .report-form button {
+            display: block;
+            margin: 30px auto 0 auto;
+        }
+
+        .success-message {
+            text-align: center;
+            color: #4CAF50;
+            font-weight: bold;
+            padding: 15px;
+            background-color: #333;
+            border: 1px solid #4CAF50;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* ==================================== */
+        /* 資源區塊 (Resources) */
+        /* ==================================== */
+
+        .resource-card {
+            background: #212121;
+            border: 1px solid #444;
+            border-bottom: 5px solid #4CAF50;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card i {
+            font-size: 3.5em;
+            color: #4CAF50;
+            text-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+            margin-bottom: 15px;
+        }
+
+        .resource-card h3 {
+            color: #00BCD4;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* ==================================== */
+        /* Footer */
+        /* ==================================== */
+
+        footer {
+            background-color: #0a0a0a;
+            color: #888;
+            padding: 2.5em 0;
+            border-top: 2px solid #333;
+            text-align: center;
+        }
+
+
+        /* ==================================== */
+        /* 通用解決方案模態框 (Solution Modal) */
+        /* ==================================== */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px);
+            padding-top: 30px;
+        }
+
+        .modal-content {
+            background-color: #1a1a1a;
+            margin: 3% auto;
+            padding: 40px;
+            border: 3px solid #00BCD4;
+            width: 95%;
+            max-width: 900px;
+            border-radius: 15px;
+            box-shadow: 0 0 50px rgba(0, 188, 212, 0.6);
+            position: relative;
+            color: #eee;
+            animation: fadeIn 0.4s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-button {
+            color: #FF5722;
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            font-size: 36px;
+            font-weight: bold;
+            line-height: 1;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .close-button:hover {
+            color: #E64A19;
+        }
+
+        .modal-solution-title {
+            text-align: center;
+            color: #4CAF50;
+            font-size: 2.2em;
+            border-bottom: 2px solid #00BCD4;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .modal-solution-title i {
+            color: #00BCD4;
+            margin-right: 10px;
+        }
+
+        .modal-solution-text p {
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 1.5em;
+            padding-left: 10px;
+            border-left: 3px solid rgba(76, 175, 80, 0.5);
+        }
+
+        .btn-modal-close {
+            background-color: #555;
+            color: white;
+            margin: 30px auto 0 auto;
+            display: block;
+            width: 80%;
+            max-width: 300px;
+        }
+        .btn-modal-close:hover {
+            background-color: #FF5722;
+        }
+
+        /* ==================================== */
+        /* 反制策略中心頁面 (Strategy Center) 樣式 */
+        /* ==================================== */
+
+        .strategy-content {
+            padding-top: 40px;
+        }
+
+        .strategy-section {
+            margin-bottom: 60px;
+            padding: 30px;
+            background-color: #1c1c1c;
+            border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .ai-update-note {
+            text-align: center;
+            font-style: italic;
+            color: #FFC107;
+            margin-bottom: 30px;
+        }
+
+        /* 詐騙手法卡片 */
+        .scam-detail-card {
+            background-color: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            position: relative;
+            border-left: 5px solid;
+        }
+
+        .high-risk {
+            border-left-color: #FF5722; /* 高風險：紅 */
+            box-shadow: 0 0 15px rgba(255, 87, 34, 0.3);
+        }
+
+        .medium-risk {
+            border-left-color: #FFC107; /* 中風險：黃 */
+        }
+
+        .risk-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #FF5722;
+            color: white;
+            padding: 5px 15px;
+            border-top-right-radius: 10px;
+            border-bottom-left-radius: 10px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .scam-detail-card h3 {
+            color: #00BCD4;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .scam-method {
+            font-size: 1em;
+            padding: 10px 0;
+            color: #ccc;
+        }
+
+        .scam-method i {
+            color: #4CAF50;
+            margin-right: 5px;
+        }
+
+        .case-study {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px dashed #555;
+            margin: 15px 0;
+        }
+
+        .case-study h4 {
+            color: #FFC107;
+            margin-top: 0;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+        }
+
+        .touch-point {
+            font-weight: bold;
+            color: #E0E0E0;
+        }
+
+        .touch-point i {
+            color: #FF5722;
+            margin-right: 5px;
+        }
+
+        /* 決策流程圖 */
+        .flow-text {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            color: #4CAF50;
+        }
+
+        .flow-chart {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 200px;
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #00BCD4;
+            position: relative;
+        }
+
+        .flow-step h4 {
+            color: #00BCD4;
+        }
+
+        .step-number {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 50px;
+            font-size: 2em;
+            color: #FFC107;
+            margin: 0 10px;
+        }
+
+        .flow-step.final-step {
+            border-color: #FF5722;
+        }
+
+        /* ==================================== */
+        /* 響應式佈局 (Responsive Design) */
+        /* ==================================== */
+
+        @media (max-width: 900px) {
+            .flow-chart {
+                flex-direction: column;
+                align-items: center;
+            }
+            .flow-step {
+                width: 80%;
+                margin-bottom: 20px;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav ul li a {
+                padding: 10px 20px;
+                width: 100%;
+                justify-content: center;
+            }
+            .hero {
+                min-height: 300px;
+            }
+            .hero h2 {
+                font-size: 2em;
+            }
+            .hero p {
+                font-size: 1em;
+            }
+            .section-title {
+                font-size: 1.8em;
+            }
+            .scam-grid, .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            .scam-card, .resource-card, .report-form-wrapper {
+                padding: 20px;
+            }
+
+            /* 報告表單在小螢幕上變為單列 */
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-content {
+                margin: 5% auto;
+                padding: 20px;
+            }
+            .alert-header h2 {
+                font-size: 1.8em;
+            }
+        }
+        /* ==================================== */
+        /* 社群情報交流區樣式 */
+        /* ==================================== */
+
+        .reports-list {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #4CAF50;
+        }
+
+        .community-report-item {
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #1f1f1f;
+            border-left: 3px solid #00BCD4; /* 科技藍色邊框 */
+            border-radius: 4px;
+        }
+
+        .community-report-item p {
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .community-report-item strong {
+            color: #FFC107; /* 警告黃色 */
+        }
+
+        .no-report-placeholder {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+        }
+        /* ==================================== */
+        /* 核心樣式與佈局 */
+        /* ... (您原有的 styles.css 內容) ... */
+        /* ==================================== */
+
+        @media (max-width: 768px) {
+            /* ... (您原有的 styles.css 內容) ... */
+            .alert-header h2 {
+                font-size: 1.8em;
+            }
+        }
+
+        /* ==================================== */
+        /* 社群情報交流區樣式 (新增部分) */
+        /* ==================================== */
+
+        .reports-list {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #4CAF50;
+        }
+
+        .community-report-item {
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #1f1f1f;
+            border-left: 3px solid #00BCD4; /* 科技藍色邊框 */
+            border-radius: 4px;
+        }
+
+        .community-report-item p {
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .community-report-item strong {
+            color: #FFC107; /* 警告黃色 */
+        }
+
+        .no-report-placeholder {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+        }
+
+        /* ==================================== */
+        /* 專門為數據庫查詢頁面設計的樣式 */
+        /* ==================================== */
+        #database-query { padding: 60px 0; }
+        .query-wrapper {
+            background-color: #1f1f1f;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .query-input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        #queryInput {
+            flex-grow: 1;
+            padding: 15px;
+            border: 1px solid #4CAF50;
+            border-radius: 8px;
+            font-size: 1.1em;
+            background-color: #333;
+            color: #eee;
+        }
+        #queryInput:focus {
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3);
+        }
+        #queryButton {
+            white-space: nowrap;
+        }
+
+        /* 報告結果區塊 */
+        #reportOutput {
+            background-color: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #00BCD4;
+            margin-top: 30px;
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .report-header h3 {
+            color: #00BCD4;
+            margin-bottom: 0;
+            font-size: 1.8em;
+        }
+        .risk-badge-output {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: white;
+            min-width: 120px;
+            text-align: center;
+        }
+        .risk-safe { background-color: #4CAF50; } /* 綠 */
+        .risk-suspicious { background-color: #FFC107; color: #111; } /* 黃 */
+        .risk-high { background-color: #FF5722; } /* 紅 */
+
+        .report-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        .report-content li {
+            background-color: #333;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-left: 4px solid #4CAF50;
+            border-radius: 5px;
+        }
+        .report-content li strong {
+            color: #FFC107;
+            margin-right: 8px;
+        }
+
+        /* 建議區塊 */
+        .advice-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #111;
+            border-left: 5px solid #FF5722;
+            border-radius: 5px;
+        }
+        .advice-box h4 {
+            color: #FF5722;
+            margin-top: 0;
+        }
+
+        /* 響應式 */
+        @media (max-width: 768px) {
+            .query-input-group {
+                flex-direction: column;
+            }
+            .report-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .risk-badge-output {
+                margin-top: 10px;
+            }
+        }
+
+        /* ==================================== */
+        /* 單頁應用頁面切換樣式 */
+        /* ==================================== */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- 主要頁面容器 -->
+    <div id="main-page" class="page-section active">
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-shield-virus"></i>
+                    <h1>以毒攻毒：網絡詐騙反制中心</h1>
+                </div>
+                <p>數據保護與反制戰略：識破陷阱，讓詐騙者無所遁形！</p>
+            </div>
+        </header>
+
+        <nav>
+            <div class="container">
+                <ul>
+                    <li><a href="#" onclick="showPage('main-page')"><i class="fas fa-microchip"></i> 核心系統</a></li>
+                    <li><a href="#scam-types" onclick="showPage('main-page')"><i class="fas fa-skull-crossbones"></i> 威脅分析</a></li>
+                    <li><a href="#report" onclick="showPage('main-page')"><i class="fas fa-bullhorn"></i> 提交情報</a></li>
+                    <li><a href="#resources" onclick="showPage('main-page')"><i class="fas fa-book"></i> 反制資源</a></li>
+                    <li><a href="#" onclick="showPage('resources-database')"><i class="fas fa-search"></i> 數據庫查詢</a></li>
+                    <li><a href="#" onclick="showPage('strategy-center')"><i class="fas fa-brain"></i> 反制策略</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="container">
+            <section id="home" class="hero">
+                <div class="hero-content">
+                    <h2>🚨 威脅級別：紅色警報！</h2>
+                    <p>最近，"零元投資" 和 "AI語音模仿" 威脅正在快速蔓延。請立即進入反制系統。</p>
+                    <a href="#scam-types" class="btn btn-primary" onclick="showPage('main-page')">進入威脅分析區 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </section>
+
+            <section id="scam-types">
+                <h2 class="section-title">常見網絡詐騙類型分析與案例</h2>
+                <div class="scam-grid">
+                    <div class="scam-card">
+                        <div class="scam-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h3>🎣 釣魚郵件/簡訊 (Phishing)</h3>
+                        <p>詐騙者冒充銀行、政府或知名公司，誘騙您點擊惡意連結或輸入個人登入資訊。</p>
+                        <button class="btn btn-action launch-solution" data-title="1. 釣魚郵件 / 簡訊 (Phishing)">
+                            如何解決 <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="scam-example">
+                            <h4>案例分析：</h4>
+                            <p>收到一封聲稱來自「您的銀行」的郵件，主題為「帳戶異常，請立即驗證！」郵件內含一個看似官方但實際是假冒的連結。點擊後，要求您輸入網銀帳號和密碼。</p>
+                            <p class="warning"><i class="fas fa-exclamation-triangle"></i> **警惕：** 銀行不會通過郵件或簡訊要求您點擊連結驗證帳戶！</p>
+                        </div>
+                    </div>
+
+                    <div class="scam-card">
+                        <div class="scam-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>💰 假投資詐騙 (Investment Scams)</h3>
+                        <p>聲稱有高報酬、低風險的加密貨幣、外匯或股票投資，誘騙您投入資金，隨後關閉平台或凍結資金。</p>
+                        <button class="btn btn-action launch-solution" data-title="2. 假投資詐騙 (Investment Scams)">
+                            如何解決 <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="scam-example">
+                            <h4>案例分析：</h4>
+                            <p>在交友軟體上認識一位「投資專家」，熱情推薦某「高收益」的加密貨幣平台。起初小額投資確有盈利，但當您投入大筆資金後，該平台便無法提現，聯繫對方也石沉大海。</p>
+                            <p class="warning"><i class="fas fa-exclamation-triangle"></i> **警惕：** 凡是強調「保證獲利」、「穩賺不賠」的投資，幾乎都是詐騙！</p>
+                        </div>
+                    </div>
+
+                    <div class="scam-card">
+                        <div class="scam-icon"><i class="fas fa-user-friends"></i></div>
+                        <h3>📞 假冒親友/公務機關 (Impersonation)</h3>
+                        <p>通過電話、社交媒體或通訊軟體，假冒親友、警察、檢察官或政府人員，要求緊急匯款、索取個人資料或聲稱您涉入案件。</p>
+                        <button class="btn btn-action launch-solution" data-title="3. 冒充詐騙 (Impersonation)">
+                            如何解決 <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="scam-example">
+                            <h4>案例分析：</h4>
+                            <p>收到一條陌生號碼的簡訊：「我是xxx（你朋友的名字），我換號碼了，請加我Line。」加了Line後，對方會聲稱遇到困難（如車禍、急需醫藥費等），要求您幫忙匯款。</p>
+                            <p class="warning"><i class="fas fa-exclamation-triangle"></i> **警惕：** 遇到親友要求匯款，務必撥打原有電話號碼或見面確認！</p>
+                        </div>
+                    </div>
+
+                    <div class="scam-card">
+                        <div class="scam-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <h3>🎁 網路購物/拍賣詐騙</h3>
+                        <p>聲稱您中了大獎、商品價格極低，或假冒賣家/買家，但需要先支付手續費、稅金或運費，或誘騙您點擊惡意收款連結。</p>
+                        <button class="btn btn-action launch-solution" data-title="4. 網絡購物／拍賣詐騙 (Shopping & Auction)">
+                            如何解決 <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="scam-example">
+                            <h4>案例分析：</h4>
+                            <p>在某二手拍賣平台，賣家聲稱商品超低價，但要求您點擊他提供的「專屬連結」進行交易，該連結可能是釣魚網站，竊取您的信用卡資訊。或買家聲稱無法付款，要求您操作ATM或網銀提供「認證碼」才能完成交易。</p>
+                            <p class="warning"><i class="fas fa-exclamation-triangle"></i> **警惕：** 務必在正規平台內完成交易，不要點擊不明連結或掃描不明QR Code！</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="report">
+                <h2 class="section-title">提交情報：網絡詐騙案件追蹤</h2>
+                <div class="report-form-wrapper">
+                    <p class="report-intro">您的情報能幫助我們建立反制數據庫。請提供盡可能多的細節。</p>
+                    <form id="scamReportForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="scamType"><i class="fas fa-bug"></i> 威脅類型:</label>
+                                <select id="scamType" required>
+                                    <option value="">請選擇</option>
+                                    <option value="Phishing">釣魚模塊</option>
+                                    <option value="Investment">金融欺騙模塊</option>
+                                    <option value="Impersonation">身份偽造模塊</option>
+                                    <option value="Shopping">電商滲透模塊</option>
+                                    <option value="Other">其他</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactMethod"><i class="fas fa-satellite-dish"></i> 入侵節點 (接觸方式):</label>
+                                <input type="text" id="contactMethod" placeholder="例如：WhatsApp ID, 虛假網站 URL, 詐騙電話號碼" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="scamDetails"><i class="fas fa-terminal"></i> 情報詳細描述:</label>
+                            <textarea id="scamDetails" rows="7" placeholder="請描述事件發生經過、詐騙者提供的帳戶資訊或網址、截圖等關鍵數據" required></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="contactInfo"><i class="fas fa-user-secret"></i> 您的加密聯繫方式 (選填，用於後續情報核實):</label>
+                            <input type="text" id="contactInfo" placeholder="電子郵件或加密訊息ID">
+                        </div>
+
+                        <button type="submit" class="btn btn-success"><i class="fas fa-database"></i> 提交情報到數據中心</button>
+                        <p id="reportMessage" class="success-message" style="display: none;"><i class="fas fa-check-circle"></i> 情報已接收，系統正在分析數據。</p>
+                    </form>
+
+                    <hr style="margin-top: 40px; border-color: #333;">
+                    <h3 style="margin-top: 30px;"><i class="fas fa-users-cog"></i> 社群情報交流</h3>
+                    <p>點擊下方按鈕，查看其他用戶回報的最新詐騙情報。</p>
+                    <button id="showReportsButton" class="btn btn-action" style="background-color: #00BCD4; border-color: #00BCD4;">
+                        <i class="fas fa-exchange-alt"></i> 檢視社群情報交流區
+                    </button>
+
+                    <div id="communityReports" style="margin-top: 20px; display: none;">
+                        <h4>最新用戶回報情報：</h4>
+                        <div id="reportsList" class="reports-list">
+                            <p class="no-report-placeholder">目前沒有情報數據，請成為第一個貢獻者！</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources">
+                <h2 class="section-title">反制資源與數據庫</h2>
+                <div class="resource-grid">
+                    <div class="resource-card">
+                        <i class="fas fa-file-contract"></i>
+                        <h3>反制策略手冊</h3>
+                        <p>學習如何主動識別和誘捕詐騙者，保護您的數據資產。</p>
+                        <a href="#" class="btn btn-action" onclick="showPage('strategy-center')">反制策略中心 <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-search"></i>
+                        <h3>威脅數據庫查詢</h3>
+                        <p>輸入可疑電話號碼或網址，查詢是否已被標記為詐騙節點。</p>
+                        <a href="#" class="btn btn-action" onclick="showPage('resources-database')">開始查詢 <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>加密通訊協議 (FAQ)</h3>
+                        <p>解答您關於保護隱私和安全通訊的常見疑問。</p>
+                        <button class="btn btn-action launch-solution" data-title="FAQ: 加密通訊協議">
+                            前往查看 <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 以毒攻毒：網絡詐騙反制中心。數據保護協議生效中。</p>
+                <p><a href="#">隱私政策</a> | <a href="#">免責聲明</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 數據庫查詢頁面 -->
+    <div id="resources-database" class="page-section">
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-shield-virus"></i>
+                    <h1>反詐威脅數據庫查詢</h1>
+                </div>
+                <p>輸入電話號碼或網址，立即獲得 AI 風險分析報告</p>
+            </div>
+        </header>
+
+        <nav>
+            <div class="container">
+                <ul>
+                    <li><a href="#" onclick="showPage('main-page')"><i class="fas fa-angle-left"></i> 返回反制中心</a></li>
+                    <li><a href="#" class="active" onclick="showPage('resources-database')"><i class="fas fa-search"></i> 數據庫查詢</a></li>
+                    <li><a href="#" onclick="showPage('strategy-center')"><i class="fas fa-brain"></i> 反制策略</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="container">
+            <section id="database-query">
+                <h2 class="section-title">🔍 數據庫查詢與 AI 分析</h2>
+
+                <div class="query-wrapper">
+                    <p class="report-intro">請在下方欄位輸入您認為可疑的**電話號碼**（如：+886912345678）或**完整網址**（如：https://fakedbs.com.tw/login），系統將為您生成一份 AI 分析報告。</p>
+
+                    <div class="query-input-group">
+                        <input type="text" id="queryInput" placeholder="輸入電話號碼或網址..." required>
+                        <button id="queryButton" class="btn btn-primary"><i class="fas fa-microchip"></i> 運行 AI 分析</button>
+                    </div>
+
+                    <div id="reportOutput" style="display: none;"></div>
+
+                    <p id="loadingMessage" class="ai-update-note" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i> AI 模塊正在運行深度分析，請稍候...
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 以毒攻毒：網絡詐騙反制中心。數據保護協議生效中。</p>
+                <p><a href="#">隱私政策</a> | <a href="#">免責聲明</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 反制策略中心頁面 -->
+    <div id="strategy-center" class="page-section">
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-shield-virus"></i>
+                    <h1>主動防禦：網絡詐騙反制策略中心</h1>
+                </div>
+                <p>系統化防護知識 | 實操決策流程 | 高效風險辨識能力</p>
+            </div>
+        </header>
+
+        <nav>
+            <div class="container">
+                <ul>
+                    <li><a href="#" onclick="showPage('main-page')"><i class="fas fa-angle-left"></i> 返回主頁</a></li>
+                    <li><a href="#" onclick="showPage('strategy-center'); scrollToSection('latest')"><i class="fas fa-bolt"></i> 最新手法揭秘</a></li>
+                    <li><a href="#" onclick="showPage('strategy-center'); scrollToSection('decision')"><i class="fas fa-brain"></i> 決策流程模擬</a></li>
+                    <li><a href="#" onclick="showPage('strategy-center'); scrollToSection('contact')"><i class="fas fa-hands-helping"></i> 尋求支援</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="container strategy-content">
+            <section id="latest" class="strategy-section">
+                <h2 class="section-title"><i class="fas fa-magic"></i> 最新詐騙手法揭秘</h2>
+                <p class="ai-update-note">AI 系統根據全球情報，自動摘要當前最高發的 3-5 種詐騙類型。</p>
+
+                <div class="scam-detail-card high-risk">
+                    <div class="risk-badge">AI 風險標識：**高**</div>
+                    <h3>1. 🌐 AI 語音深度偽造詐騙 (Deepfake Voice Scams)</h3>
+                    <p class="scam-method"><i class="fas fa-microphone"></i> **詐騙方式與常見話術：** 詐騙者使用 AI 技術，透過幾秒鐘的語音樣本，模仿親友、老闆或高層的聲音，撥打電話或語音訊息，聲稱遇到緊急財務問題，要求立即轉帳。話術通常為：「我換了個新號碼，現在急需一筆錢應急，你快幫我轉給這個帳號。」</p>
+                    <div class="case-study">
+                        <h4><i class="fas fa-book-reader"></i> 真實案例還原：</h4>
+                        <p>林先生接到「兒子」的緊急語音電話，聲音與語氣幾近完全一致。對方聲稱因合約問題被扣留，急需支付保釋金。林先生在情緒慌亂下轉帳，直到聯繫到兒子本人，才發現被騙。</p>
+                    </div>
+                    <p class="touch-point"><i class="fas fa-crosshairs"></i> **被騙關鍵觸點分析：** 情緒勒索與緊急性誘導；聲音的相似度讓被害者跳過傳統的驗證環節。</p>
+                </div>
+
+                <div class="scam-detail-card medium-risk">
+                    <div class="risk-badge">AI 風險標識：**中**</div>
+                    <h3>2. 📦 假冒國際物流欠費簡訊釣魚</h3>
+                    <p class="scam-method"><i class="fas fa-sms"></i> **詐騙方式與常見話術：** 發送簡訊，假冒 DHL/FedEx/郵局等，聲稱包裹因「地址不全」或「關稅未繳」被扣留，要求點擊連結補繳少量費用（如 $10 SGD）。</p>
+                    <div class="case-study">
+                        <h4><i class="fas fa-book-reader"></i> 真實案例還原：</h4>
+                        <p>李小姐近期確實有網購，收到簡訊後不疑有他，點擊連結進入假網站。她輸入了信用卡資訊補繳 $5 運費，幾分鐘後，信用卡被盜刷數萬元。</p>
+                    </div>
+                    <p class="touch-point"><i class="fas fa-crosshairs"></i> **被騙關鍵觸點分析：** 利用使用者近期的購物行為習慣；小額費用降低警覺性，使人願意輸入完整信用卡資料。</p>
+                </div>
+            </section>
+
+            <section id="decision" class="strategy-section">
+                <h2 class="section-title"><i class="fas fa-clipboard-check"></i> 主動防禦決策流程模擬</h2>
+                <p class="flow-text">面對可疑信息時，請按照以下三步驟執行決策，以阻斷詐騙流程：</p>
+
+                <div class="flow-chart">
+                    <div class="flow-step">
+                        <span class="step-number">STEP 1</span>
+                        <h4>隔離與冷靜 (Isolation)</h4>
+                        <p>收到訊息當下，立即關閉連結、掛斷電話。不要回應、不要點擊任何附件。給自己 5 分鐘時間冷靜判斷。</p>
+                    </div>
+                    <div class="flow-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+                    <div class="flow-step">
+                        <span class="step-number">STEP 2</span>
+                        <h4>雙重驗證 (Cross-Verify)</h4>
+                        <p>透過*官方公開渠道*（App、官方網站）或*原有聯繫方式*（非訊息提供的新號碼）聯繫該機構或親友，確認事件真偽。</p>
+                    </div>
+                    <div class="flow-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+                    <div class="flow-step final-step">
+                        <span class="step-number">STEP 3</span>
+                        <h4>處置與回報 (Disposal)</h4>
+                        <p>確認為詐騙後，封鎖並刪除訊息。若有金錢損失或個資外洩，立即通知銀行並向警方報案。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="strategy-section">
+                <h2 class="section-title"><i class="fas fa-hands-helping"></i> 尋求專業支援</h2>
+                <p>如果無法確定是否為詐騙，請立即聯繫您的官方金融機構或當地反詐騙熱線：</p>
+                <ul>
+                    <li>新加坡反詐騙熱線: 1800-722-6688</li>
+                    <li>香港警方反詐騙協調中心: 18222</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 以毒攻毒：網絡詐騙反制中心。數據保護協議生效中。</p>
+                <p><a href="#">隱私政策</a> | <a href="#">免責聲明</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 模態框（Modal） -->
+    <div id="solutionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeModal">&times;</span>
+            <h2 id="modalTitle" class="modal-solution-title"><i class="fas fa-shield-alt"></i> </h2>
+            <div id="modalContent" class="modal-solution-text"></div>
+            <button id="modalCloseButton" class="btn btn-modal-close"><i class="fas fa-power-off"></i> 關閉並返回分析區</button>
+        </div>
+    </div>
+
+    <script>
+        // 頁面切換函數
+        function showPage(pageId) {
+            // 隱藏所有頁面
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 顯示目標頁面
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            return false; // 防止鏈接默認行為
+        }
+
+        // 滾動到特定區域（用於策略中心頁面內部導航）
+        function scrollToSection(sectionId) {
+            setTimeout(() => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        // 解決方案文本數據庫
+        const solutionData = {
+            "1. 釣魚郵件 / 簡訊 (Phishing)": `
+                <p>當收到冒充 HSBC Bank、CPF Board 或知名企業寄來的訊息時，首先要檢查寄件人電郵網域或簡訊內的鏈接是否與官方一致。釣魚鏈接經常以看似正確但包含細微差異的方式出現，例如多加符號、字母調換或使用免費假網域。</p>
+                <p>若已點擊可疑連結並被此反制模塊攔截，用戶應立刻停止操作並保持冷靜，不要繼續在該頁面輸入銀行帳號、密碼或一次性驗證碼。正確做法是改用受信任的瀏覽器如 Safari 或 Microsoft Edge，主動搜尋銀行或官方網站並手動進入登入頁面，以確認帳戶是否真的存在警告問題，而非依賴訊息中的鏈接跳轉。</p>
+                <p>在確定該訊息為釣魚後，建議使用回報功能將該郵件或簡訊提交至平台，例如轉寄至 Gmail Abuse Team 或在手機端利用內建封鎖與回報機制提交。同時若曾輸入資料，應立即在官方網站修改密碼，並啟用如 Google Authenticator 或銀行 App 內的多重驗證功能強化保護。最後提醒身邊親友，銀行不會透過訊息要求點擊連結驗證登入，以提高防詐意識層級。</p>
+            `,
+            "2. 假投資詐騙 (Investment Scams)": `
+                <p>投資詐騙通常出現在社交平台與通訊軟體，常見，例如透過 WhatsApp 或 Telegram 推薦所謂高回報、低風險的理財方案。遇到此類資訊，用戶首先要確認投資是否由合法持牌機構執行，可在新加坡查詢對方公司或個人是否在 Monetary Authority of Singapore 的監管名單中，或在香港查詢 SFC Public Register 以確認是否為註冊金融業者，避免落入無監管虛假平台。</p>
+                <p>若發現平台網址、App 來源點有問題，或對方遊說手法過度強調"保證獲利""穩賺不賠"，應直接拒絕投入資金，並刪除對話或離開群組。若已匯款投入詐騙平台，應保留所有對話、轉帳紀錄與網站截圖，並盡快向 Singapore Police Force 報案或致電 ScamShield 相關支援渠道協助攔截。</p>
+                <p>為避免資金再次被轉移，用戶也可聯絡自己的銀行客服，如 DBS Bank Fraud Hotline 申請爭議交易調查或暫時凍結帳戶安全檢測，以提高追回機會。完成回報後，建議重新檢視自己的財務操作習慣，提高對投資平台與陌生理財建議的判斷門檻。</p>
+            `,
+            "3. 冒充詐騙 (Impersonation)": `
+                <p>當有人透過自稱是親友、政府人員或警察聯絡您，尤其要求提供資料或協助轉帳、代墊罰款等，應先確認對方身份而非直接相信來電或訊息內容。如果是海外政府詐騙冒充，常見例子如假稱自己來自 INTERPOL 或地方稅務局，用戶應直接關閉電話、避免繼續通話，改用官方公開號碼回撥查證；如涉及新加坡報稅問題，可以透過 Singpass 登入對應政府系統查看。</p>
+                <p>如果是親友冒充，多見於社交帳號被盜，例如聲稱「我是你表哥，換電話號碼了」並要你加 Line，則應透過原本可信的方式聯絡本人確認，如直接用手機通話或面對面詢問，而不是使用對方提供的新號加好友。</p>
+                <p>若確認對方為冒充者，建議在相應平台上封鎖該帳號，並把對話與帳號資訊提交給平台安全中心，如 Meta Security Center 或手機反詐應用 ScamShield SG 作紀錄與防護。同時，提醒親友進行帳號安全檢查，啟用更強密碼與 2FA，避免下一位受害者出現。</p>
+            `,
+            "4. 網絡購物／拍賣詐騙 (Shopping & Auction)": `
+                <p>若在二手拍賣或購物平台遇到賣家聲稱商品價格極低、或您中了獎但需先支付手續費、運費、稅金才能領取，應提高警覺，詳細檢查對方提供的網站或支付鏈接。如果是購物詐騙，正規平台例如 Carousell 或 Shopee 都不會要求用戶離開 App 使用外部非官方付款鏈接。</p>
+                <p>遇到可疑交易，用戶應在平台內使用官方支付或聊天系統完成溝通，切勿掃描不明 QR Code 或點擊短鏈接 (如 bit.ly) 進行交易。若已付款卻未收到商品，應立刻在該平台內申請交易爭議，並同時聯絡付款平台客服，如果曾使用信用卡付款，也可發起退款或未授權申訴程序，例如在 Visa Dispute Resolution 提出爭議調查。</p>
+                <p>若賣家失聯或涉嫌侵占款項，也應截取該賣家帳號、鏈接紀錄與支付證據，提交至警方報案系統，如 Singapore Police Force 或所在國家警方處理。完成爭議回報後，也建議清查瀏覽器是否已下載可疑程式，必要時用 Windows Defender 或 Norton Antivirus 進行完整掃描，確保裝置無後門與資料外洩風險。</p>
+            `,
+            "FAQ: 加密通訊協議": `
+                <h4>1. 什麼是加密通訊協議？</h4>
+                <p>加密通訊協議是用來保護訊息在傳輸過程中不被第三方讀取或竄改的技術規則。它透過數學算法把內容轉換成亂碼，只有授權的接收者才能解密還原。常見的技術包含端到端加密（End-to-End Encryption, E2EE）、傳輸層加密（如 TLS） 以及非對稱加密等。</p>
+
+                <h4>2. 什麼是端到端加密 (E2EE)，它為何重要？</h4>
+                <p>端到端加密確保訊息從發送者到接收者全程都是密文，即使伺服器或網路供應商被攻擊，也無法看到內容。這對防止監聽、資料外洩、身份被盜用非常重要，是保護隱私通訊的最高標準之一。使用 E2EE 的應用包含 Signal 和 WhatsApp 等。</p>
+
+                <h4>3. 加密通訊是否代表 100% 安全？</h4>
+                <p>不是。加密保護的是傳輸內容，但不代表裝置本身安全。如果手機或電腦被植入監控軟體、惡意應用或有人實體取得裝置，訊息仍可能被讀取。因此，加密通訊需要搭配裝置安全、密碼管理、防釣魚與軟體權限控制才能完整保護。</p>
+
+                <h4>4. VPN、HTTPS、E2EE 的差別是什麼？</h4>
+                <ul>
+                    <li>**HTTPS**（通常透過 TLS 實現）保護你與網站之間的傳輸內容</li>
+                    <li>**VPN** 保護你的網路來源與 IP，使觀察者難以知道你在訪問哪些服務</li>
+                    <li>**E2EE** 保護通訊雙方的訊息內容，不讓伺服器或網路方讀取</li>
+                </ul>
+                <p>它們的保護層不同，可以同時使用但不能互相取代。</p>
+
+                <h4>5. 為什麼有些加密軟體仍會收集我的資料？</h4>
+                <p>部分通訊軟體會收集「中繼資料 (Metadata)」，例如：誰與誰聊天、何時聊天、訊息大小、裝置類型、網路 IP（視設計而定）。</p>
+                <p>這類資料雖然不包含訊息內容，但仍可用來系統性分析用戶。真正注重隱私的協議會盡可能減少或匿名這類紀錄，例如 Signal 的設計就強調減少中繼資料暴露。</p>
+
+                <h4>6. 我該如何選擇加密通訊協議或軟體？</h4>
+                <p>建議根據以下重點：</p>
+                <ul>
+                    <li>是否支援端到端加密</li>
+                    <li>是否開源、通過公眾安全審查</li>
+                    <li>是否最小化收集使用者資料</li>
+                    <li>是否支援群組加密、前向保密 (Forward Secrecy)</li>
+                    <li>是否有完整身份驗證機制、防止中間人攻擊</li>
+                </ul>
+
+                <h4>7. 什麼是前向保密 (Forward Secrecy)？</h4>
+                <p>前向保密指即使你的長期密鑰（例如帳號密碼）被洩露，過去的通訊內容也不能被回溯破解。這通常透過動態生成的臨時會話密鑰（Session Keys）來實現，是現代加密協議中非常重要的安全設計。</p>
+
+                <h4>8. 加密通訊會否影響速度或訊息品質？</h4>
+                <p>現代協議經過優化，加密造成的速度影響已非常小。相比隱私外洩的風險，這點效能成本基本可以忽略。而且高品質設計的協議還能避免傳輸被劫持或篡改，反而提升通訊可靠度。</p>
+
+                <h4>9. 什麼是中間人攻擊 (MITM)，加密通訊如何防止？</h4>
+                <p>中間人攻擊指攻擊者冒充通訊的一方，秘密攔截或修改數據。E2EE 通常會搭配公開密鑰驗證、指紋比對、信任鏈或用戶掃碼配對等方式來確保對話雙方身份真實，以防攔截。</p>
+
+                <h4>10. 我如何確保我的加密聊天對象是真的對方？</h4>
+                <p>安全型通訊應用通常提供「密鑰指紋 / 安全驗證碼」，你可以：</p>
+                <ul>
+                    <li>與對方當面核對</li>
+                    <li>透過掃描對方 QR Code 配對</li>
+                    <li>使用第三通道（面談或可信電話）確認</li>
+                </ul>
+
+                <h4>11. 除了加密通訊，我還需要做什麼來提升隱私？</h4>
+                <p>建議顯示以下 Best Practices 給用戶：</p>
+                <ul>
+                    <li>設定裝置鎖與磁碟加密</li>
+                    <li>使用密碼管理器、避免重複密碼</li>
+                    <li>關閉不必要的雲端備份（有些備份不含 E2EE）</li>
+                    <li>控制相簿/麥克風/位置/通知權限</li>
+                    <li>定期更新系統與應用</li>
+                    <li>警惕釣魚連結與假客服詐騙</li>
+                </ul>
+
+                <h4>12. 加密備份與加密通訊為何不能等同？</h4>
+                <p>因為有些通訊軟體雖然聊天過程支援 E2EE，但備份到雲端時可能沒有 E2EE，例如未加密的雲端備份會讓服務供應商或被入侵的雲端存儲讀取資料。真正安全的通訊方案會同時提供加密傳輸 + 加密備份。</p>
+            `
+        };
+
+        // **********************************************
+        // ************** 情報交換區邏輯 **************
+        // **********************************************
+
+        // 1. 數據庫模擬：使用 localStorage 存儲數據
+        const STORAGE_KEY = 'scamReportsDB';
+
+        /**
+         * 讀取本地儲存中的所有情報
+         * @returns {Array} 儲存的情報列表
+         */
+        const getReports = () => {
+            try {
+                const reportsJson = localStorage.getItem(STORAGE_KEY);
+                return reportsJson ? JSON.parse(reportsJson) : [];
+            } catch (error) {
+                console.error("讀取本地儲存失敗:", error);
+                return [];
+            }
+        };
+
+        /**
+         * 儲存單個情報到本地儲存
+         * @param {Object} report - 要儲存的情報對象
+         */
+        const saveReport = (report) => {
+            const reports = getReports();
+            // 新增 ID 和時間戳
+            const newReport = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString(),
+                ...report
+            };
+            reports.unshift(newReport); // 將最新情報放在最前面
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+            } catch (error) {
+                console.error("寫入本地儲存失敗:", error);
+                alert("數據儲存失敗，請檢查瀏覽器設定。");
+            }
+        };
+
+        /**
+         * 渲染情報列表到頁面
+         * @param {Array} reports - 情報列表
+         */
+        const renderReports = (reports) => {
+            const reportsList = document.getElementById('reportsList');
+            if (!reportsList) return;
+
+            reportsList.innerHTML = ''; // 清空現有列表
+
+            if (reports.length === 0) {
+                reportsList.innerHTML = '<p class="no-report-placeholder">目前沒有情報數據，請成為第一個貢獻者！</p>';
+                return;
+            }
+
+            reports.forEach(report => {
+                const reportElement = document.createElement('div');
+                reportElement.className = 'community-report-item';
+                reportElement.innerHTML = `
+                    <p><strong><i class="fas fa-bug"></i> 類型:</strong> ${report.scamType || '未知'}</p>
+                    <p><strong><i class="fas fa-satellite-dish"></i> 節點:</strong> ${report.contactMethod || 'N/A'}</p>
+                    <p><strong><i class="fas fa-clock"></i> 時間:</strong> ${report.timestamp}</p>
+                    <p><strong><i class="fas fa-terminal"></i> 詳情:</strong> ${report.scamDetails.substring(0, 100)}...</p>
+                    <hr style="border-top: 1px solid #444; margin: 10px 0;">
+                `;
+                reportsList.appendChild(reportElement);
+            });
+        };
+
+        // 2. 提交情報表單邏輯
+        document.addEventListener('DOMContentLoaded', function() {
+            const scamReportForm = document.getElementById('scamReportForm');
+            if (scamReportForm) {
+                scamReportForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+
+                    // 獲取表單數據
+                    const reportData = {
+                        scamType: document.getElementById('scamType').value,
+                        contactMethod: document.getElementById('contactMethod').value,
+                        scamDetails: document.getElementById('scamDetails').value,
+                        contactInfo: document.getElementById('contactInfo').value || '匿名'
+                    };
+
+                    // 儲存數據
+                    saveReport(reportData);
+
+                    // 顯示成功訊息並重置
+                    const reportMessage = document.getElementById('reportMessage');
+                    reportMessage.style.display = 'flex';
+                    setTimeout(() => {
+                        scamReportForm.reset();
+                        reportMessage.style.display = 'none';
+
+                        // 如果交流區已經打開，則重新渲染列表
+                        if (document.getElementById('communityReports') && document.getElementById('communityReports').style.display === 'block') {
+                            renderReports(getReports());
+                        }
+                    }, 3000);
+                });
+            }
+
+            // 3. 情報交流區按鈕邏輯
+            const showReportsButton = document.getElementById('showReportsButton');
+            const communityReports = document.getElementById('communityReports');
+
+            if (showReportsButton && communityReports) {
+                showReportsButton.addEventListener('click', () => {
+                    const isVisible = communityReports.style.display === 'block';
+
+                    if (!isVisible) {
+                        // 顯示情報區塊並讀取數據
+                        communityReports.style.display = 'block';
+                        showReportsButton.innerHTML = '<i class="fas fa-times-circle"></i> 隱藏社群情報交流區';
+                        renderReports(getReports());
+                    } else {
+                        // 隱藏區塊
+                        communityReports.style.display = 'none';
+                        showReportsButton.innerHTML = '<i class="fas fa-exchange-alt"></i> 檢視社群情報交流區';
+                    }
+                });
+            }
+        });
+
+        // 解決方案模態框邏輯
+        const modal = document.getElementById('solutionModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+        const closeButton = document.getElementById('closeModal');
+        const modalCloseButton = document.getElementById('modalCloseButton');
+
+        // 為所有解決方案按鈕添加事件監聽器
+        document.addEventListener('click', function(event) {
+            if (event.target.closest('.launch-solution')) {
+                const button = event.target.closest('.launch-solution');
+                const title = button.getAttribute('data-title');
+                const content = solutionData[title];
+
+                modalTitle.innerHTML = `<i class="fas fa-shield-alt"></i> ${title}`;
+                modalContent.innerHTML = content;
+
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // 阻止背景滾動
+            }
+        });
+
+        // 關閉模態框功能
+        const closeModal = () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        };
+
+        if (closeButton) closeButton.addEventListener('click', closeModal);
+        if (modalCloseButton) modalCloseButton.addEventListener('click', closeModal);
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // **********************************************
+        // ************** 數據庫查詢邏輯 **************
+        // **********************************************
+        document.addEventListener('DOMContentLoaded', () => {
+            const queryInput = document.getElementById('queryInput');
+            const queryButton = document.getElementById('queryButton');
+            const reportOutput = document.getElementById('reportOutput');
+            const loadingMessage = document.getElementById('loadingMessage');
+
+            if (!queryInput || !queryButton) return;
+
+            /**
+             * 根據輸入內容判斷類型（電話號碼或網址）。
+             * @param {string} input - 用戶輸入的字符串
+             * @returns {'phone' | 'url' | 'unknown'}
+             */
+            function determineType(input) {
+                // 簡單的網址正則表達式，檢查是否以 http(s):// 或 www. 開頭
+                const urlRegex = /^(https?:\/\/|www\.)[^\s/$.?#].[^\s]*$/i;
+                // 國際電話號碼格式（可能包含+、數字、-、空格）
+                const phoneRegex = /^(\+\d{1,3}[ -]?)?(\d[ -]?){6,14}\d$/;
+
+                if (urlRegex.test(input)) {
+                    return 'url';
+                }
+                // 移除所有非數字字符後檢查長度
+                const sanitizedInput = input.replace(/[^0-9+]/g, '');
+                if (phoneRegex.test(input) || (sanitizedInput.length >= 7 && sanitizedInput.length <= 15)) {
+                    return 'phone';
+                }
+                return 'unknown';
+            }
+
+            /**
+             * 模擬後端 AI 分析報告生成（取代真正的 API 呼叫）。
+             * @param {string} input - 用戶輸入
+             * @returns {Promise<Object>} - 結構化的分析報告
+             */
+            async function getAiAnalysis(input) {
+                return new Promise(resolve => {
+                    // 模擬網絡延遲
+                    setTimeout(() => {
+                        const type = determineType(input);
+                        let analysis = {};
+
+                        if (type === 'url') {
+                            // 網址分析邏輯
+                            if (input.includes('fakedbs') || input.includes('taipeifakebank')) {
+                                analysis = {
+                                    risk: '高風險',
+                                    riskClass: 'risk-high',
+                                    scamType: '釣魚網站 / 金融帳密竊取',
+                                    features: [
+                                        '域名高度近似某知名銀行，意圖混淆視聽。',
+                                        '網頁設計與官方高度相似，但網域註冊時間極短。',
+                                        '要求在非 HTTPS 連線下輸入網銀帳號及密碼。'
+                                    ],
+                                    reports: '高（近 500 次回報）',
+                                    advice: '立即關閉網頁！不要輸入任何個人資料或帳密。透過官方 App 登入確認。'
+                                };
+                            } else if (input.includes('lowrisk')) {
+                                analysis = {
+                                    risk: '安全',
+                                    riskClass: 'risk-safe',
+                                    scamType: '無明顯威脅',
+                                    features: [
+                                        '網域註冊時間長，有有效 SSL 憑證。',
+                                        '為知名國際企業官方網站。',
+                                        '未偵測到惡意程式碼或釣魚模組。'
+                                    ],
+                                    reports: '低（無）',
+                                    advice: '請保持警惕，定期更新密碼，並啟用多重驗證。'
+                                };
+                            } else {
+                                analysis = {
+                                    risk: '可疑',
+                                    riskClass: 'risk-suspicious',
+                                    scamType: '未知來源網站 / 潛在惡意軟體',
+                                    features: [
+                                        '網域註冊資訊為隱藏，難以追蹤。',
+                                        '非知名網域，且提供高價值的免費服務（例如免費抽獎）。',
+                                        '網站內含追蹤腳本，可能收集用戶瀏覽數據。'
+                                    ],
+                                    reports: '中（約 50 次回報）',
+                                    advice: '建議使用瀏覽器的沙盒模式訪問。切勿在該網站上進行任何支付或授權操作。'
+                                };
+                            }
+                        } else if (type === 'phone') {
+                            // 電話號碼分析邏輯
+                            if (input.includes('09') || input.includes('+886')) {
+                                analysis = {
+                                    risk: '高風險',
+                                    riskClass: 'risk-high',
+                                    scamType: '假冒親友/公務機關 / 語音詐騙',
+                                    features: [
+                                        '電話號碼來自高風險區段（如 +886 09 開頭）。',
+                                        '過往回報記錄中，該號碼曾用於「猜猜我是誰」或「涉案」話術。',
+                                        '通話中情緒勒索，要求緊急轉帳或提供驗證碼。'
+                                    ],
+                                    reports: '極高（近 1000 次回報）',
+                                    advice: '立即掛斷電話！勿回撥。撥打親友原有號碼或 165/18222 反詐騙熱線核實。'
+                                };
+                            } else if (input.includes('+65')) {
+                                analysis = {
+                                    risk: '可疑',
+                                    riskClass: 'risk-suspicious',
+                                    scamType: '假冒客服/快遞欠費',
+                                    features: [
+                                        '電話開頭來自非官方號碼（非 1800 服務號碼）。',
+                                        '話術聲稱您的快遞包裹或銀行服務有異常。',
+                                        '語音為預錄的機器人語音。'
+                                    ],
+                                    reports: '中（約 80 次回報）',
+                                    advice: '主動掛斷，並透過官方網站的聯絡方式核實，不要理會此來電。'
+                                };
+                            } else {
+                                analysis = {
+                                    risk: '安全',
+                                    riskClass: 'risk-safe',
+                                    scamType: '無明顯威脅',
+                                    features: [
+                                        '號碼為已知政府機構或大型企業客服熱線。',
+                                        '未有惡意回報記錄。'
+                                    ],
+                                    reports: '低（無）',
+                                    advice: '請僅在您主動撥出時信任該號碼。'
+                                };
+                            }
+                        } else {
+                            // 未知類型或空輸入
+                            analysis = {
+                                risk: '無法判斷',
+                                riskClass: 'risk-suspicious',
+                                scamType: '輸入格式錯誤',
+                                features: ['請輸入有效的電話號碼（含國碼）或完整的網址（含 http/https）。'],
+                                reports: '無',
+                                advice: '請重新檢查輸入格式。'
+                            };
+                        }
+
+                        // 將輸入的類型和內容也加入報告
+                        analysis.inputType = type === 'unknown' ? '未知' : (type === 'phone' ? '電話號碼' : '網址');
+                        analysis.inputContent = input;
+
+                        resolve(analysis);
+                    }, 1500); // 模擬延遲 1.5 秒
+                });
+            }
+
+            /**
+             * 渲染分析報告到頁面。
+             * @param {Object} analysis - AI 分析結果對象
+             */
+            function renderReport(analysis) {
+                const featuresList = analysis.features.map(f => `<li><strong><i class="fas fa-crosshairs"></i> 可疑特徵：</strong> ${f}</li>`).join('');
+
+                const reportHTML = `
+                    <div class="report-header">
+                        <h3><i class="fas fa-microchip"></i> AI 分析報告</h3>
+                        <span class="risk-badge-output ${analysis.riskClass}">
+                            風險評級：${analysis.risk}
+                        </span>
+                    </div>
+                    <div class="report-content">
+                        <ul>
+                            <li><strong>輸入類型：</strong> ${analysis.inputType}</li>
+                            <li><strong>查詢目標：</strong> ${analysis.inputContent}</li>
+                            <li><strong>可能詐騙類型：</strong> ${analysis.scamType}</li>
+                            <li><strong>過往回報模擬數據：</strong> ${analysis.reports}</li>
+                        </ul>
+                        <hr style="border-top: 1px solid #444; margin: 15px 0;">
+                        <h4><i class="fas fa-bug"></i> 威脅特徵檢測</h4>
+                        <ul>
+                            ${featuresList}
+                        </ul>
+                        <div class="advice-box">
+                            <h4><i class="fas fa-exclamation-circle"></i> 防禦與處置建議</h4>
+                            <p>${analysis.advice}</p>
+                        </div>
+                    </div>
+                `;
+
+                if (reportOutput) {
+                    reportOutput.innerHTML = reportHTML;
+                    reportOutput.style.display = 'block';
+                }
+            }
+
+            // 事件處理
+            queryButton.addEventListener('click', async () => {
+                const input = queryInput.value.trim();
+
+                if (!input) {
+                    alert('請輸入電話號碼或網址。');
+                    return;
+                }
+
+                // 顯示加載信息並隱藏舊報告
+                if (reportOutput) reportOutput.style.display = 'none';
+                if (loadingMessage) loadingMessage.style.display = 'block';
+                queryButton.disabled = true;
+
+                try {
+                    const analysis = await getAiAnalysis(input);
+                    renderReport(analysis);
+                } catch (error) {
+                    if (reportOutput) {
+                        reportOutput.innerHTML = `<p style="color: #FF5722;">分析失敗：${error.message}</p>`;
+                        reportOutput.style.display = 'block';
+                    }
+                } finally {
+                    // 隱藏加載信息，恢復按鈕
+                    if (loadingMessage) loadingMessage.style.display = 'none';
+                    queryButton.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
